@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KPI Hesham</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#14213d;--mut:#5d6b85;--line:#d9dfea;--acc:#2b4acb;--night:#e8a317;--ok:#1f8a5b;--bad:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#18203a;--ink:#e8ecf6;--mut:#93a0bd;--line:#2a3558;--acc:#7b94ff;--night:#f0b73a;--ok:#4cc38a;--bad:#ff7a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--card:#18203a;--ink:#e8ecf6;--mut:#93a0bd;--line:#2a3558;--acc:#7b94ff;--night:#f0b73a;--ok:#4cc38a;--bad:#ff7a6b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+h1{margin:0;font-size:1.5rem;font-weight:800}
+.sub{color:var(--mut);font-size:.9rem}
+.months{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.months button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.months button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.big{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.total{font-size:3rem;font-weight:800;line-height:1.1;color:var(--acc)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar i.hit{background:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stats div{border-top:2px solid var(--line);padding-top:6px}
+.stats b{display:block;font-size:1.3rem}
+.stats span{color:var(--mut);font-size:.85rem}
+.co{display:grid;gap:6px;margin-top:12px}
+.co div{display:grid;grid-template-columns:90px 1fr 60px;gap:8px;align-items:center;font-size:.9rem}
+.co .bar{margin:0}
+h2{font-size:1.05rem;margin:0 0 10px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end}
+label{font-size:.8rem;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.chk{flex-direction:row;align-items:center;gap:6px;font-size:.95rem;color:var(--ink)}
+.chk input{width:auto}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+th,td{padding:7px 8px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600}
+td.f{font-weight:800}
+.n{color:var(--night);font-weight:600}
+td button{border:0;background:none;color:var(--acc);cursor:pointer;font:inherit}
+td button.d{color:var(--bad)}
+.empty{padding:20px;text-align:center;color:var(--mut)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mut)}
+.set{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.set label{width:170px}
+.cw{display:flex;gap:6px}.cw select{flex:1}.cw .btn{padding:4px 14px;font-size:1.1rem}
+.ic{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;vertical-align:middle;text-decoration:none}
+.ic:hover{background:var(--bg)}.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;align-items:center}
+.ring{position:relative;text-align:center}.ring svg{width:170px;height:170px;display:block;margin:0 auto}
+.mid{position:absolute;top:0;left:0;right:0;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.mid b{font-size:1.8rem;line-height:1.1}.mid span{font-size:.85rem;color:var(--mut)}
+.cap{margin-top:6px;font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:.85rem;margin-top:4px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px}
+.dash .stats{grid-template-columns:1fr 1fr;margin-top:0}.dash .stats b{font-size:1.6rem}
+.who{display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;border:2px solid var(--acc);background:var(--card);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.avatar svg,.pfh svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.avatar:hover{background:var(--acc);color:#fff}
+.ov{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 14px 20px;overflow-y:auto;z-index:50}
+.ov[hidden]{display:none}
+.pfc{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:560px;border:1px solid var(--line)}
+.pfh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pfh h2{margin:0}
+.pfg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pfg label:last-child{grid-column:1/-1}
+.avatar.big{width:64px;height:64px;cursor:default}.avatar.big:hover{background:var(--card);color:var(--acc)}.avatar.big svg{width:34px;height:34px}
+.pfhead{display:flex;align-items:center;gap:14px}
+#home[hidden],#pfPage[hidden]{display:none}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:18px 12px;border-radius:18px;background:color-mix(in srgb,var(--acc) 11%,transparent);border:1px solid color-mix(in srgb,var(--acc) 28%,transparent);color:var(--ink);font-size:.95rem;text-align:center}
+.chip b{font-size:2rem;line-height:1.1;color:var(--acc)}
+.ring.lg svg{width:230px;height:230px}.ring.lg .mid{height:230px}.ring.lg .mid b{font-size:2.4rem}
+.chips.cos{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:14px}
+.chip.row{flex-direction:row;gap:8px;padding:10px 14px;border-radius:14px;font-size:1rem}
+.chip.row i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip.row b{font-size:1.2rem;margin-inline-start:auto}
+.pfrow{display:flex;justify-content:space-between;align-items:center}.pfrow h1{margin:0}
+.navb{width:44px;height:44px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.navb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.pg[hidden]{display:none}
+.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:40}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:6px 4px;border-radius:10px}
+.tabs button.on{color:var(--acc);font-weight:600}
+.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dtop{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;direction:ltr}
+.dtop>section{direction:rtl;margin-bottom:12px}
+.dash2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;align-items:center}
+.ring.xl svg{width:min(100%,280px);height:auto;aspect-ratio:1}.ring.xl .mid{height:auto;top:0;bottom:0}.ring.xl .mid b{font-size:3.2rem}.ring.xl .mid span{font-size:1rem}
+@media (max-width:700px){.dtop{grid-template-columns:1fr}}
+.newco{grid-column:1/-1;display:flex;gap:8px}.newco[hidden]{display:none}.newco input{flex:1}
+details.fold>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2{margin:0}
+details.fold[open]>summary{margin-bottom:12px}
+.chev{width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+details.fold[open] .chev{transform:rotate(180deg)}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;border-radius:10px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ico{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.todayT{display:flex;align-items:center;gap:12px}
+.tv b{font-size:1.9rem;color:var(--acc)}.tv small{color:var(--mut)}
+.mh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.mwrap{position:relative;direction:ltr;padding-bottom:22px}
+.mbars{display:grid;gap:3px;height:140px;align-items:end}
+.b{height:100%;display:flex;align-items:flex-end}
+.b i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 2px 2px}
+.b.hit i{background:var(--ok)}
+.b.e i{height:5px!important;background:var(--line);border-radius:3px}
+.b.now i{background:transparent;border:1.5px solid var(--acc);height:7px!important}
+.mlbl{display:grid;gap:3px;margin-top:6px}
+.mlbl span{font-size:.62rem;color:var(--mut);text-align:center}
+.goal{position:absolute;left:0;right:0;border-top:1px dashed var(--mut);pointer-events:none}
+.goal span{position:absolute;right:0;top:-18px;font-size:.72rem;color:var(--mut)}
+@media (max-width:640px){.mlbl span:nth-child(even){visibility:hidden}}
+.chip .x{border:0;background:none;color:var(--bad);cursor:pointer;padding:0 0 0 2px;display:inline-flex;align-items:center}
+.chip .x svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.undo{margin-inline-start:auto;color:var(--acc)}.undo:disabled{opacity:.3;cursor:default}.undo:disabled:hover{background:none}
+.chip .arr{color:var(--mut)}.chip .arr svg{transition:transform .15s}.chip .arr.on svg{transform:rotate(180deg)}
+.copanel{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;padding:10px;border:1px dashed var(--line);border-radius:12px}.copanel input{flex:1;min-width:140px}
+.dng{color:var(--bad)!important}
+.pfl{display:flex;align-items:center;gap:12px}
+.ico.clr{border:0;cursor:pointer;padding:0}
+.palette[hidden]{display:none}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.sw.on{border-color:var(--ink)}
+.clrrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.clrrow input[type=color]{width:44px;height:34px;padding:2px;border-radius:8px}
+#saveCo{color:var(--ok)}#saveCo:disabled{opacity:.3;cursor:default;color:var(--mut)}#saveCo:disabled:hover{background:none}
+.sw.wheelb{display:inline-flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.sw.wheelb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.wheelwrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
+.wheelwrap canvas{width:220px;height:220px;max-width:100%;touch-action:none;border-radius:50%;cursor:crosshair}
+.wheelwrap label{width:220px;max-width:100%}
+.wheelwrap[hidden]{display:none}
+.pfr{display:flex;align-items:center;gap:10px}
+.phWrap{position:relative;width:64px;height:64px;flex:none}
+.ph{width:64px;height:64px;border-radius:50%;border:2px solid var(--acc);overflow:hidden;padding:0;background:var(--bg);color:var(--acc);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.phx{position:absolute;bottom:-2px;left:-2px;width:22px;height:22px;border-radius:50%;border:0;background:var(--bad);color:#fff;cursor:pointer;font-size:15px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center}
+.phx[hidden]{display:none}
+.pnh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pnh .sub{margin:0}.pnb{display:flex;gap:4px}
+.svb{color:var(--ok)}
+.ic:disabled{opacity:.3;cursor:default}.ic:disabled:hover{background:none}
+fieldset.pfg,fieldset.clrfs{border:0;margin:0;padding:0;min-width:0}
+fieldset.pfg:disabled{opacity:.7}fieldset.clrfs:disabled{opacity:.55}
+.clrline{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.clrline #clrHex{width:112px}
+html[dir=ltr] .dtop>section{direction:ltr}
+html[dir=ltr] .navb svg{transform:scaleX(-1)}
+html[dir=ltr] .phx{left:auto;right:-2px}
+#langPanel .seg{margin:0}
+.loginov{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.loginov[hidden]{display:none}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.lcard input{text-align:left}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.acct b{font-size:1rem}
+button.chip{font:inherit;cursor:pointer;color:var(--ink)}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b4acb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KPI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+<div class="wrap">
+<div id="pgProfile" class="pg">
+<section class="big pfrow"><div class="pfl"><div class="phWrap"><button type="button" class="ph" id="phBtn" aria-label="صورة البروفايل" title="غيّر الصورة"></button><button type="button" class="phx" id="phDel" aria-label="إزالة الصورة" title="إزالة الصورة" hidden>×</button><input type="file" id="phFile" accept="image/*" hidden></div><div><h1 id="pfNm"></h1><div class="sub" id="pfSub"></div></div></div><div class="pfr"><button type="button" class="ico clr" id="langBtn" data-notr title="Language / اللغة" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg></button><button type="button" class="ico clr" id="clrBtn" aria-label="لون التطبيق" title="لون التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-4.9-4.5-9-10-9Z"/></svg></button><button class="btn alt navb" id="nextPg" aria-label="الصفحة التالية" title="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></section>
+<div class="big palette" id="langPanel" hidden data-notr><div class="seg"><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div></div>
+<div class="big palette" id="clrPanel" hidden>
+<div class="pnh"><div class="sub">اختار لون التطبيق</div><div class="pnb"><button type="button" class="ic undo" id="cEdit" title="تعديل اللون" aria-label="تعديل اللون"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button type="button" class="ic svb" id="cSave" title="حفظ اللون" aria-label="حفظ اللون"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v6h7V3"/><path d="M8 21v-7h8v7"/></svg></button></div></div>
+<fieldset class="clrfs" id="clrFields">
+<div class="clrline"><div class="swatches" id="swatches"><button type="button" class="sw" data-c="#2b4acb" style="background:#2b4acb" aria-label="#2b4acb"></button><button type="button" class="sw" data-c="#7b4fd1" style="background:#7b4fd1" aria-label="#7b4fd1"></button><button type="button" class="sw" data-c="#c0392b" style="background:#c0392b" aria-label="#c0392b"></button><button type="button" class="sw" data-c="#1f8a5b" style="background:#1f8a5b" aria-label="#1f8a5b"></button><button type="button" class="sw" data-c="#d97706" style="background:#d97706" aria-label="#d97706"></button><button type="button" class="sw" data-c="#2a9db8" style="background:#2a9db8" aria-label="#2a9db8"></button><button type="button" class="sw" data-c="#d6336c" style="background:#d6336c" aria-label="#d6336c"></button><button type="button" class="sw" data-c="#0f766e" style="background:#0f766e" aria-label="#0f766e"></button><button type="button" class="sw" data-c="#ea580c" style="background:#ea580c" aria-label="#ea580c"></button><button type="button" class="sw" data-c="#475569" style="background:#475569" aria-label="#475569"></button><button type="button" class="sw wheelb" id="wheelBtn" title="عجلة الألوان" aria-label="عجلة الألوان"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/><circle cx="12" cy="12" r="2.2"/></svg></button></div><button type="button" class="ic" id="clrReset" title="استرجاع اللون الأساسي" aria-label="استرجاع اللون الأساسي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><input id="clrHex" placeholder="#2b4acb" maxlength="7" dir="ltr" autocomplete="off" aria-label="كود اللون"></div>
+<div class="wheelwrap" id="wheelWrap" hidden><canvas id="wheel" width="220" height="220" aria-label="عجلة الألوان"></canvas><label>السطوع<input type="range" id="clrV" min="25" max="100" value="100"></label></div>
+</fieldset>
+</div>
+<details class="big fold" open><summary><h2>بيانات الموظف</h2><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><button type="button" class="ic undo" id="pEdit" title="تعديل بيانات الموظف" aria-label="تعديل بيانات الموظف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button type="button" class="ic svb" id="pSave" title="حفظ بيانات الموظف" aria-label="حفظ بيانات الموظف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v6h7V3"/><path d="M8 21v-7h8v7"/></svg></button></summary>
+<fieldset class="pfg" id="pFields">
+<label>اسم الموظف<input id="pName"></label>
+<label>الكود<input id="pCode"></label>
+<label>الليفل<select id="pLevel"><option>Intern</option><option>Junior</option><option>Mid A</option><option>Mid B</option><option>Senior</option></select></label>
+<label>السنة<select id="pYear"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option><option>2032</option><option>2033</option><option>2034</option><option>2035</option><option>2036</option><option>2037</option><option>2038</option><option>2039</option><option>2040</option></select></label>
+<label>القسم<select id="pSection"></select></label>
+<div class="newco" id="newSecWrap" hidden><input id="newSec" placeholder="اسم القسم الجديد" autocomplete="off"><button class="btn" id="newSecOk" type="button">إضافة</button></div>
+<label>KPI المطلوب (التارجت الشهري)<input id="pTgt" type="number" step="any"></label>
+<label>الهدف اليومي (اختياري)<input id="pDaily" type="number" step="any" placeholder="تلقائي = التارجت ÷ 26"></label>
+</fieldset>
+</details>
+<details class="big fold" open><summary><h2>الشركات</h2><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><button type="button" class="ic undo" id="undoCo" title="استرجاع آخر شركة اتحذفت" aria-label="استرجاع آخر شركة اتحذفت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" class="ic" id="coEdit" title="تعديل الشركات" aria-label="تعديل الشركات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button type="button" class="ic" id="saveCo" title="حفظ (بعد الحفظ مينفعش تسترجع)" aria-label="حفظ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v6h7V3"/><path d="M8 21v-7h8v7"/></svg></button></summary>
+<fieldset class="clrfs" id="coFields"><div class="chips cos" id="coList"></div>
+<div class="newco" style="margin-top:12px"><input id="pNewCo" placeholder="اسم شركة جديدة" autocomplete="off"><button class="btn" id="pAddCo" type="button">إضافة</button></div></fieldset>
+</details>
+<details class="big fold" open><summary><h2 id="yTitle">ملخص السنة</h2><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="seg" id="scope"><button data-s="year">السنة</button><button data-s="month">الشهر</button><button data-s="day">اليوم</button></div>
+<div class="dash">
+<div class="ring lg"><svg id="yRingC" viewBox="0 0 120 120" role="img" aria-label="توزيع تاسكات السنة على الشركات"></svg><div class="mid"><b id="yCoN">0</b><span>تاسك</span></div></div>
+<div class="chips" id="yStats"></div>
+</div>
+<div class="chips cos" id="yCo"></div>
+</details>
+<details class="big fold" open><summary><h2>معدل التصميم لكل مقاس <small id="rSec" style="color:var(--mut);font-weight:400"></small></h2><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><button type="button" class="ic undo" id="resetRates" title="استرجاع المعدلات الأصلية" aria-label="استرجاع المعدلات الأصلية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" class="ic" id="rEdit" title="تعديل المعدلات" aria-label="تعديل المعدلات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button type="button" class="ic svb" id="rSave" title="حفظ المعدلات" aria-label="حفظ المعدلات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v6h7V3"/><path d="M8 21v-7h8v7"/></svg></button></summary>
+<fieldset class="clrfs" id="ratesFields"><div class="set" id="rates"></div></fieldset>
+</details>
+<section class="big acct"><div><div class="sub">الحساب</div><b id="acEmail" dir="ltr"></b></div><button class="btn alt" id="logout" type="button">تسجيل الخروج</button></section>
+</div>
+<div id="pgDash" class="pg" hidden>
+<header><h1 id="nm">Hesham</h1></header>
+<div class="months" id="months"></div>
+<div class="dtop">
+<section class="big">
+<div class="ring xl"><svg id="ringT" viewBox="0 0 120 120" role="img" aria-label="نسبة الإنجاز من التارجت"></svg><div class="mid"><b id="total">0</b><span id="pct"></span></div></div>
+<div class="sub" id="tgtTxt" style="text-align:center;margin-top:10px"></div>
+</section>
+<section class="big">
+<div class="dash2">
+<div class="ring lg"><svg id="ringC" viewBox="0 0 120 120" role="img" aria-label="توزيع التاسكات على الشركات"></svg><div class="mid"><b id="coN">0</b><span>تاسك</span></div></div>
+<div class="chips" id="stats"></div>
+</div>
+<div class="chips cos" id="legend"></div>
+</section>
+</div>
+<section class="big todayT"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div><div class="sub">اليوم</div><div class="tv"><small>KPI</small> <b id="tdKpi">0</b></div></div></section>
+<section class="big">
+<div class="mh"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div><h2 style="margin:0">KPI على مدار الشهر</h2><div class="sub" id="mAvg"></div></div></div>
+<div class="mwrap" id="mChart"></div>
+</section>
+</div>
+<div id="pgTasks" class="pg" hidden>
+<div class="months" id="months2"></div>
+<section class="big">
+<h2 id="fh">إضافة تاسك</h2>
+<form id="f">
+<label>Task #<input id="task" required></label>
+<label>Company<select id="company" required></select></label>
+<label>Size Type<select id="size"></select></label>
+<label>Category<select id="cat"><option>From Scratch</option><option>Edit</option></select></label>
+<div id="newWrap" class="newco" hidden><input id="newCo" placeholder="اسم الشركة الجديدة" autocomplete="off"><button type="button" class="btn" id="newOk">إضافة</button></div>
+<label>التاريخ<input id="tdate" type="date"></label>
+<label>Designs<input id="designs" type="number" min="0" step="any" required></label>
+<label>لينك التاسك<input id="link" type="url" placeholder="https://..."></label>
+<label class="chk"><input type="checkbox" id="night"> Night</label>
+<label>KPI<input id="finIn" type="number" step="any" placeholder="بيتحسب تلقائي"></label>
+<button class="btn" id="save" type="submit">إضافة</button>
+<button class="btn alt" id="cancel" type="button" hidden>إلغاء</button>
+</form>
+</section>
+<section class="big">
+<h2>التاسكات</h2>
+<div class="tools">
+<input id="q" placeholder="بحث برقم التاسك أو الشركة" style="max-width:260px">
+<input type="date" id="fd" style="max-width:170px" title="فلتر بالتاريخ" aria-label="فلتر بالتاريخ"><button class="btn alt" id="fdToday" type="button">اليوم</button><button class="btn alt" id="fdClr" type="button">الشهر</button>
+<select id="fc" style="max-width:160px"><option value="">كل الشركات</option></select>
+</div>
+<div class="tw"><table><thead><tr><th>Task #</th><th>Company</th><th>Size</th><th>Category</th><th>Designs</th><th>KPI</th><th>Night</th><th>Final KPI</th><th>التاريخ</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="empty" id="empty" hidden>لا يوجد تاسكات</div>
+</section>
+</div>
+</div>
+<nav class="tabs" aria-label="التنقل">
+<button data-p="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>البروفايل</button>
+<button data-p="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M12 3a9 9 0 0 1 9 9h-9Z"/></svg>الملخص</button>
+<button data-p="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>التاسكات</button>
+</nav>
+<div class="loginov" id="login" hidden>
+<div class="lcard">
+<h1 style="margin:0">تسجيل الدخول</h1>
+<div class="sub">اكتب إيميلك للدخول. أول مرة بتدخل بالإيميل ده بيتعمل حساب جديد فاضي.</div>
+<label>الإيميل<input id="lgEmail" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
+<div class="sub" id="lgErr" style="color:var(--bad)" hidden>اكتب إيميل صحيح</div>
+<button class="btn" id="lgGo" type="button">دخول</button>
+<div id="lgKnown" class="chips cos"></div>
+<div class="seg" id="lgLang" data-notr style="margin:4px 0 0"><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div>
+</div></div>
+<div class="loginov" id="setup" hidden>
+<div class="lcard">
+<h1 style="margin:0">إعداد الحساب</h1>
+<div class="sub">كمّل بياناتك عشان نبدأ.</div>
+<label>اسم الموظف<input id="suName" autocomplete="name"></label>
+<label>الكود<input id="suCode" autocomplete="off"></label>
+<label>الليفل<select id="suLevel"><option value="" disabled selected>اختار الليفل</option><option>Intern</option><option>Junior</option><option>Mid A</option><option>Mid B</option><option>Senior</option></select></label>
+<label>السنة<select id="suYear"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option><option>2032</option><option>2033</option><option>2034</option><option>2035</option><option>2036</option><option>2037</option><option>2038</option><option>2039</option><option>2040</option></select></label>
+<label>القسم<select id="suSec"></select></label>
+<input id="suNewSec" placeholder="اسم القسم الجديد" autocomplete="off" hidden>
+<label>KPI المطلوب (التارجت الشهري)<input id="suTgt" type="number" step="any" min="0" inputmode="decimal"></label>
+<div class="sub" id="suErr" style="color:var(--bad)" hidden>كمّل كل البيانات</div>
+<button class="btn" id="suGo" type="button">ابدأ</button>
+</div></div>
+<script>
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const IDX=(()=>{try{return JSON.parse(localStorage.getItem('kpi-accounts-v1'))||{}}catch(e){return {}}})();
+const saveIdx=()=>{try{localStorage.setItem('kpi-accounts-v1',JSON.stringify(IDX))}catch(e){}};
+const KEY=IDX.current?'kpi-acc:'+IDX.current:'';
+const DATA={"0":[],"1":[],"2":[],"3":[],"4":[],"5":[],"6":[["54073","Tak","","Snap & Insta","From Scratch",12.0,15.0],["54558","Shark","","Snap & Insta","From Scratch",12.0,25.0],["55907","Tak","","Snap & Insta","Edit",12.0,0],["54784","Transition","","Snap & Insta","From Scratch",9.0,0],["56192","Shark","","Snap & Insta","From Scratch",12.0,0],["55291","Shark","","Snap & Insta & X","From Scratch",12.0,0],["55811","Tak","","Snap & Insta","From Scratch",12.0,25.0],["56809","Transition","","Snap & Insta","From Scratch",9.0,0],["56894","Shark","","Snap & Insta","From Scratch",12.0,0],["57005","Transition","","Snap & Insta","From Scratch",12.0,0],["57067","Shark","عملته نايت بس لسه مبلغتهاش","Snap & Insta","From Scratch",12.0,0],["57239","Tak","","Snap","From Scratch",3.0,0],["57382","Transition","","Snap & Insta","From Scratch",8.0,0],["56967","Tak","","Snap & Insta","From Scratch",12.0,0],["57807","Shark","","Snap & Insta & Google","From Scratch",9.0,0,24.75],["57935","Shark","","Snap","From Scratch",4.0,0],["58279","Transition","","Snap & Insta","From Scratch",12.0,0],["58287","Transition","","Snap & Insta","From Scratch",18.0,0],["58800","Tak","","Snap","From Scratch",3.0,0],["59060","Transition","","Snap & Insta","From Scratch",13.0,0],["59717","Shark","","Snap & Insta","From Scratch",12.0,0],["59719","Shark","","Snap & Insta","From Scratch",12.0,0],["60019","Tak","","Snap & Insta","From Scratch",16.0,0],["59587","Shark","","Snap & Insta","From Scratch",15.0,0],["61058","Shark","","Snap & Insta","Edit",2.0,0,0.62],["60668","Shark","","Snap & Insta","From Scratch",6.0,0],["61605","Shark","","Snap & Insta","Edit",2.0,0],["60188","Shark","","Snap & Insta","From Scratch",12.0,0],["61139","Shark","","Snap & Insta","From Scratch",12.0,0]],"7":[["60336","Tak","","Snap & Insta","From Scratch",12.0,0],["62245","Tak","","Snap & Insta","Edit",1.0,0],["61174","Transition","","Snap & Insta","From Scratch",12.0,0],["61379","Transition","","Snap & Insta","From Scratch",6.0,0],["62241","Shark","","Snap & Insta","Edit",7.0,0],["62575","Transition","","Snap & Insta","From Scratch",18.0,0],["62708","Shark","","Snap & Insta","From Scratch",6.0,0],["63074","Shark","","Snap & Insta","From Scratch",12.0,0],["62019","Tak","","Snap","From Scratch",5.0,0],["62109","Transition","","Snap & Insta","From Scratch",12.0,27.0],["62135","Shark","","Snap & Insta","From Scratch",12.0,0],["62367","Transition","","Insta","From Scratch",1.0,0],["62155","Transition","","Snap & Insta","From Scratch",12.0,29.0],["62352","Shark","","Snap & Insta","From Scratch",12.0,27.0],["62712","Shark","","Snap & Insta","From Scratch",9.0,0],["63212","Shark","","Snap","From Scratch",3.0,0],["63077","Shark","","Snap & Insta","From Scratch",6.0,0],["64405","Shark","","Snap","From Scratch",3.0,0],["63578","Shark","","Snap","From Scratch",4.0,0],["63189","Shark","","Snap & Insta","From Scratch",12.0,0],["64428","Transition","","Snap & Insta","From Scratch",4.0,0],["64287","Shark","","Snap & Insta","From Scratch",12.0,0],["64689","Transition","","Snap & Insta","From Scratch",9.0,0],["63785","Shark","","Snap & Insta","From Scratch",12.0,27.0],["63679","Transition","","Snap & Insta","From Scratch",13.0,0],["65557","Shark","","Snap","From Scratch",4.0,0],["65731","Tak","","Snap","From Scratch",4.0,0],["65003","Transition","","Snap & Insta","From Scratch",9.0,21.25],["65860","Shark","","Snap & Insta","From Scratch",9.0,0],["65346","Shark","","Snap & Insta","From Scratch",12.0,31.0],["65399","Transition","","Snap & Insta","From Scratch",9.0,0],["66526","Shark","","Snap & Insta","From Scratch",7.0,0],["59372","Shark","","Snap & Insta & Google","From Scratch",9.0,29.25],["65704","Shark","","Snap & Insta","From Scratch",12.0,0],["66263","Shark","","Snap & Insta","From Scratch",12.0,0],["66101","Shark","","Snap","From Scratch",3.0,0],["66069","Shark","","Snap & Insta","From Scratch",12.0,15.0],["66631","Shark","","Snap & Insta","From Scratch",9.0,11.25],["67836","Shark","","Snap & Insta","Edit",3.0,0],["67808","Shark","","Snap & Insta","Edit",2.0,0],["67332","Transition","","Snap & Insta","From Scratch",3.0,0],["65010","Transition","","Snap & Insta","From Scratch",11.0,0],["65799","Transition","","Snap & Insta","From Scratch",9.0,0],["65801","Transition","","Snap & Insta","From Scratch",6.0,0]],"8":[["67839","Tak","","Snap & Insta","From Scratch",12.0,0],["66223","Shark","","Snap & Insta","From Scratch",6.0,0],["67336","Transition","","Snap & Insta","From Scratch",1.0,0],["67577","Tak","","Snap & Insta","From Scratch",12.0,0],["67561","Tak","","Snap & Insta","From Scratch",12.0,0],["68923","Tak","","Snap","From Scratch",6.0,0],["69614","Tak","","Snap & Insta","From Scratch",4.0,0],["69993","Shark","","Snap & Insta","From Scratch",7.0,0],["70389","Shark","","Snap & Insta","From Scratch",12.0,0],["69894","Tak","","Snap","From Scratch",3.0,0],["69890","Transition","","Snap & Insta","From Scratch",4.0,0],["69889","Tak","","Snap & Insta","From Scratch",3.0,0],["70094","Shark","","Snap & Insta","From Scratch",8.0,0],["70259","Transition","","Snap & Insta","From Scratch",4.0,0],["70277","Transition","","Snap & Insta","From Scratch",6.0,0],["70493","Tak","","Snap & Insta","From Scratch",12.0,0],["70950","Shark","","Snap & Insta","From Scratch",3.0,0],["70326","Transition","","Snap & Insta","From Scratch",3.0,0],["70783","Transition","","Snap & Insta","From Scratch",7.0,0],["69949","Transition","","Snap & Insta","From Scratch",9.0,0],["68996","Tak","","Snap & Insta & Google","From Scratch",6.0,0],["70490","Shark","","Snap & Insta","From Scratch",6.0,0],["71547","Transition","","Snap & Insta","From Scratch",9.0,0],["70506","Transition","","Snap & Insta","Edit",1.0,0],["72079","Transition","","Snap & Insta","From Scratch",11.0,0],["72503","Transition","","Snap & Insta","From Scratch",11.0,13.75],["73941","Shark","","Snap & Insta","From Scratch",12.0,15.0]],"9":[["70097","Shark","https://hr.azzrk.com/app/tasks/Task070097-0926","Snap & Insta","From Scratch",12.0,0],["76290","Transition","https://hr.azzrk.com/app/tasks/Task076290-1026","Snap & Insta","From Scratch",9.0,0],["77445","Transition","https://hr.azzrk.com/app/tasks/Task077445-1026","Snap & Insta","From Scratch",4.0,0],["76933","Shark","https://hr.azzrk.com/app/tasks/Task076933-1026","Snap & Insta","From Scratch",6.0,0],["77129","Shark","https://hr.azzrk.com/app/tasks/Task077129-1026","Snap & Insta","From Scratch",12.0,23.0],["77476","Shark","https://hr.azzrk.com/app/tasks/Task077476-1026","Snap & Insta","From Scratch",12.0,0],["76296","Shark","https://hr.azzrk.com/app/tasks/Task076296-1026","Snap & Insta","From Scratch",18.0,0],["75883","Tak","https://hr.azzrk.com/app/tasks/Task075883-0926","Snap & Insta","From Scratch",12.0,0],["77777","Shark","https://hr.azzrk.com/app/tasks/Task077777-1026","Snap & Insta","From Scratch",6.0,0],["78091","Shark","https://hr.azzrk.com/app/tasks/Task078091-1026","Snap","From Scratch",4.0,0],["77830","Transition","https://hr.azzrk.com/app/tasks/Task077830-1026","Snap & Insta","From Scratch",8.0,16.0],["78545","Shark","https://hr.azzrk.com/app/tasks/Task078545-1026","Snap & Insta","From Scratch",6.0,0],["78666","Tak","https://hr.azzrk.com/app/tasks/Task078666-1026","Snap & Insta","From Scratch",4.0,0],["79888","Transition","https://hr.azzrk.com/app/tasks/Task079888-1026","Snap & Insta","From Scratch",12.0,25.0],["80495","Danah","https://hr.azzrk.com/app/tasks/Task080495-1026","Snap & Insta","From Scratch",9.0,0],["80323","One Million","https://hr.azzrk.com/app/tasks/Task080323-1026","Snap & Insta","From Scratch",2.0,0],["80412","One Million","https://hr.azzrk.com/app/tasks/Task080412-1026","Snap & Insta","From Scratch",3.0,0],["80288","Fadaa","https://hr.azzrk.com/app/tasks/Task080288-1026","Snap & Insta","From Scratch",6.0,0],["80406","Tak","https://hr.azzrk.com/app/tasks/Task080406-1026","Snap & Insta","From Scratch",12.0,0],["80739","Shark","https://hr.azzrk.com/app/tasks/Task080739-1026","Snap & Insta","From Scratch",6.0,0],["81444","Transition","https://hr.azzrk.com/app/tasks/Task081444-1026","Snap & Insta","Edit",3.0,0],["81590","Shark","https://hr.azzrk.com/app/tasks/Task081590-1026","Snap & Insta","Edit",12.0,0],["81130","Tak","https://hr.azzrk.com/app/tasks/Task081130-1026","Snap & Insta","From Scratch",12.0,0]],"10":[["83014","Tak","https://hr.azzrk.com/app/tasks/Task083014-1126","Snap & Insta","From Scratch",8.0,0],["82841","Transition","https://hr.azzrk.com/app/tasks/Task082841-1026","Snap & Insta","From Scratch",12.0,0],["82753","Shark","https://hr.azzrk.com/app/tasks/Task082753-1026","Snap & Insta","From Scratch",14.0,0],["84042","Shark","https://hr.azzrk.com/app/tasks/Task084042-1126","Snap & Insta","From Scratch",12.0,25.0],["84301","Tak","https://hr.azzrk.com/app/tasks/Task084301-1126","Snap & Insta","From Scratch",12.0,0],["84986","Transition","https://hr.azzrk.com/app/tasks/Task084986-1126","Snap & Insta","From Scratch",12.0,25.0],["85222","Shark","https://hr.azzrk.com/app/tasks/Task085222-1126","Snap & Insta","From Scratch",12.0,0],["84691","Transition","https://hr.azzrk.com/app/tasks/Task084691-1126","Snap & Insta","From Scratch",7.0,0],["85562","Tak","https://hr.azzrk.com/app/tasks/Task085562-1126","Snap & Insta","From Scratch",12.0,0],["86211","Shark","https://hr.azzrk.com/app/tasks/Task086211-1126","Snap & Insta","Edit",6.0,0]],"11":[["88771","Tak","https://hr.azzrk.com/app/tasks/Task088771-1126","Snap & Insta","From Scratch",9.0,0],["88857","Shark","https://hr.azzrk.com/app/tasks/Task088857-1126","Snap & Insta","Edit",11.0,0]]};
+let S={sizeRates:{'Snap & Insta':1.25,'Snap':1,'Insta':1,'Snap & Insta & X':2.25,'Snap & Insta & Google':3.25},targets:{6:676,7:676,8:676,9:676,10:676,11:676},data:{}};
+Object.entries(DATA).forEach(([m,rows])=>{S.data[m]=rows.map((r,n)=>{const t={id:m+'-'+r[0]+'-'+n,task:r[0],company:r[1],link:r[2],size:r[3],cat:r[4],designs:r[5],night:r[6]>0,bonus:r[6]};if(r[7]!=null)t.kpi=r[7];return t})});
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+if(!S.profile)S.profile={name:'Hesham',code:'1411',level:'Mid B',year:new Date().getFullYear(),target:676};
+if(!S.sectionList)S.sectionList=['Graphic Designer','Motion Graphic','Video Editor','Reel Maker'];
+if(!S.profile.section)S.profile.section='Graphic Designer';
+if(!S.rates){S.rates={};S.sectionList.forEach(s=>{S.rates[s]=s==='Graphic Designer'?{...S.sizeRates}:Object.fromEntries(Object.keys(S.sizeRates).map(k=>[k,0]))})}
+delete S.sizeRates;
+Object.defineProperty(S,'sizeRates',{get(){return S.rates[S.profile.section]||(S.rates[S.profile.section]={})},set(v){S.rates[S.profile.section]=v},configurable:true,enumerable:false});
+if(!S.lock)S.lock={profile:true,color:true};
+if(S.lock.companies===undefined)S.lock.companies=true;
+if(S.lock.rates===undefined)S.lock.rates=true;
+if(!S.byYear&&!S.bySec){S.byYear={};S.byYear[S.profile.year]=S.data}
+if(!S.bySec){S.bySec={};S.sectionList.forEach(s=>{S.bySec[s]=s==='Graphic Designer'?S.byYear:{}})}
+delete S.byYear;
+Object.defineProperty(S,'byYear',{get(){return S.bySec[S.profile.section]||(S.bySec[S.profile.section]={})},set(v){S.bySec[S.profile.section]=v},configurable:true,enumerable:false});
+if(!S.fix2026){Object.values(S.bySec).forEach(BY=>{if(BY[2027]){const t=BY[2026]||(BY[2026]={});Object.entries(BY[2027]).forEach(([m,a])=>{t[m]=(t[m]||[]).concat(a)});delete BY[2027]}});if(+S.profile.year===2027)S.profile.year=2026;S.fix2026=true}
+S.data=S.byYear[S.profile.year]||(S.byYear[S.profile.year]={});
+if(!S.companies&&!S.coBy)S.companies=['Tak','Shark','Transition'];
+if(!S.coBy){S.coBy={};S.sectionList.forEach(s=>{S.coBy[s]=s==='Graphic Designer'?[...(S.companies||[])]:[]})}
+delete S.companies;
+Object.defineProperty(S,'companies',{get(){return S.coBy[S.profile.section]||(S.coBy[S.profile.section]=[])},set(v){S.coBy[S.profile.section]=v},configurable:true,enumerable:false});
+const save=()=>{if(!KEY)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!S.coRestoreV1){const D=['Tak','Shark','Transition'];S.companies=[...D,...S.companies.filter(c=>!D.includes(c))];S.coRestoreV1=true;save()}
+let lastCo='';let editSec='';let cur=new Date().getMonth(),editId=null;
+const $=id=>document.getElementById(id);
+const rate=(s,c,sec)=>{const R=sec?(S.rates[sec]||{}):S.sizeRates;return (+R[s]||0)*(c==='Edit'?0.25:1)};
+const kpi=t=>(t.kpi!=null&&t.kpi!=='')?+t.kpi:t.designs*rate(t.size,t.cat,t.section||'Graphic Designer');
+const bon=t=>t.night?(t.bonus!==''&&t.bonus!=null&&t.bonus!==0?+t.bonus:kpi(t)):0;
+const fin=t=>kpi(t)+bon(t);
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en');
+const list=()=>S.data[cur]||(S.data[cur]=[]);
+
+
+function renderMonths(){const x=AR.map((a,i)=>`<button class="${i===cur?'on':''}" data-m="${i}">${a}</button>`).join('');$('months').innerHTML=x;$('months2').innerHTML=x}
+const mClick=e=>{const b=e.target.closest('button'),m=b&&b.dataset.m;if(m!=null){cur=+m;resetForm();render()}};
+$('months').onclick=mClick;$('months2').onclick=mClick;
+
+function render(){
+ renderMonths();
+ const L=list(),tot=L.reduce((s,t)=>s+fin(t),0),tg=+S.profile.target||0;
+ $('nm').textContent=S.profile.name||'—';document.title='KPI '+(S.profile.name||'');
+ 
+ const p=tg?Math.min(100,tot/tg*100):0;
+ const C=2*Math.PI*48,hit=tg&&tot>=tg;
+ $('ringT').innerHTML=`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="48" fill="none" stroke="${hit?'var(--ok)':'var(--acc)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${p/100*C} ${C}" transform="rotate(-90 60 60)"/>`;
+ $('total').textContent=tg?Math.round(tot/tg*100)+'%':'—';$('pct').textContent='KPI '+fmt(tot)+(tg?' من '+fmt(tg):'');
+ $('tgtTxt').textContent=tg?(tot>=tg?`حققت التارجت (${fmt(tg)}) وزيادة ${fmt(tot-tg)}`:`باقي ${fmt(tg-tot)} على التارجت (${fmt(tg)}) — ${Math.round(p)}%`):'حدد التارجت من الإعدادات عشان تشوف نسبة الإنجاز.';
+ const ed=L.filter(t=>t.cat==='Edit').length;const des=L.filter(t=>t.cat!=='Edit').reduce((s,t)=>s+(+t.designs||0),0),nt=L.filter(t=>t.night).length;
+ $('stats').innerHTML=chip(L.length,'تاسكات')+chip(ed,'Edit')+chip(fmt(des),'تصاميم')+chip(nt,'تاسكات Night');
+ const by={};L.forEach(t=>by[t.company]=(by[t.company]||0)+1);
+ const mx=Math.max(1,...Object.values(by));
+ const PAL=[S.accent||'#2b4acb','#e8a317','#1f8a5b','#c0392b','#7b4fd1','#2a9db8'],ent=Object.entries(by).sort((a,b)=>b[1]-a[1]),sum=ent.reduce((s,x)=>s+x[1],0)||1;let off=0;
+ $('ringC').innerHTML=`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="12"/>`+ent.map(([c,v],k)=>{const len=v/sum*C,s=`<circle cx="60" cy="60" r="48" fill="none" stroke="${PAL[k%6]}" stroke-width="12" stroke-dasharray="${Math.max(0,len-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${esc(c)}: ${v} تاسك</title></circle>`;off+=len;return s}).join('');
+ $('coN').textContent=L.length;
+ $('legend').innerHTML=ent.map(([c,v],k)=>`<span class="chip row"><i style="background:${PAL[k%6]}"></i>${esc(c)}<b>${v}</b></span>`).join('')||'<span class="sub">لا يوجد داتا</span>';
+ let cv=$('company').value;if(!cv||cv==='__new')cv=lastCo||S.companies[0];
+ $('company').innerHTML=[...S.companies,...(!cv||S.companies.includes(cv)?[]:[cv])].map(c=>`<option>${esc(c)}</option>`).join('')+'<option value="__new">+ إضافة شركة</option>';$('company').value=cv;
+ const fv=$('fc').value;$('fc').innerHTML='<option value="">كل الشركات</option>'+[...new Set(L.map(t=>t.company))].map(c=>`<option ${c===fv?'selected':''}>${esc(c)}</option>`).join('');
+ 
+ const sv=$('size').value||'Snap & Insta';$('size').innerHTML=Object.keys(S.sizeRates).map(s=>`<option>${esc(s)}</option>`).join('');$('size').value=sv;
+ if(!$('rates').contains(document.activeElement))$('rates').innerHTML=Object.entries(S.sizeRates).map(([s,v])=>`<label>${esc(s)}<input type="number" step="any" data-s="${esc(s)}" value="${v}"></label>`).join('');
+ const q=$('q').value.trim().toLowerCase(),fc=$('fc').value,fd=$('fd').value;
+ const V=L.filter(t=>(!fc||t.company===fc)&&(!fd||t.date===fd)&&(!q||(t.task+' '+t.company).toLowerCase().includes(q)));
+ $('rows').innerHTML=V.map(t=>`<tr><td>${esc(t.task)}</td><td>${esc(t.company)}</td><td>${esc(t.size)}</td><td>${esc(t.cat)}</td><td>${fmt(t.designs)}</td><td>${fmt(kpi(t))}</td><td class="n">${t.night?'+'+fmt(bon(t)):'—'}</td><td class="f">${fmt(fin(t))}</td><td>${esc(t.date||'—')}</td><td>${t.link?`<a class="ic" href="${esc(t.link)}" target="_blank" rel="noopener" title="فتح لينك التاسك" aria-label="فتح لينك التاسك">${IC.link}</a>`:''}<button class="ic" data-e="${t.id}" title="تعديل" aria-label="تعديل">${IC.edit}</button><button class="ic d" data-d="${t.id}" title="حذف" aria-label="حذف">${IC.del}</button></td></tr>`).join('');
+ $('empty').hidden=V.length>0;$('empty').textContent=fd?'مفيش تاسكات متسجلة في اليوم ده.':'لا يوجد تاسكات';
+ prev();
+}
+const chip=(n,l)=>`<span class="chip"><b>${n}</b>${l}</span>`;
+const SV=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const IC={link:SV('<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'),edit:SV('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),del:SV('<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>')};
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let manual=false;
+const r4=x=>Math.round(x*10000)/10000;
+function auto(){const b=(+$('designs').value||0)*rate($('size').value,$('cat').value,editSec||S.profile.section);return b*($('night').checked?2:1)}
+function prev(){if(!manual)$('finIn').value=$('designs').value?r4(auto()):''}
+function cur_t(){const d=+$('designs').value||0,size=$('size').value,cat=$('cat').value,night=$('night').checked,sec=editSec||S.profile.section,base=d*rate(size,cat,sec),F=$('finIn').value===''?auto():+$('finIn').value;
+ const t={size,designs:d,cat,night,kpi:null,bonus:'',section:sec};
+ if(Math.abs(F-auto())>0.001){if(night)t.bonus=F-base;else t.kpi=F}
+ return t}
+['designs','cat','night','size'].forEach(i=>$(i).addEventListener('input',()=>{manual=false;prev()}));
+$('finIn').addEventListener('input',()=>{manual=true});
+
+$('f').onsubmit=e=>{e.preventDefault();if($('company').value==='__new')return;
+ const t={id:editId||cur+'-'+$('task').value+'-'+Date.now(),task:$('task').value.trim(),company:$('company').value.trim(),link:$('link').value.trim(),...cur_t()};
+ const L=list();const i=L.findIndex(x=>x.id===editId);
+ t.date=$('tdate').value||(i>=0?L[i].date:today());if(i>=0)L[i]=t;else L.unshift(t);
+ save();resetForm();render()};
+function resetForm(){manual=false;editId=null;editSec='';$('newWrap').hidden=true;$('f').reset();$('tdate').value=today();$('size').value='Snap & Insta';$('fh').textContent='إضافة تاسك';$('save').textContent='إضافة';$('cancel').hidden=true;prev()}
+$('cancel').onclick=()=>{resetForm()};
+let lastAuto='';
+$('link').addEventListener('input',()=>{const m=$('link').value.match(/Task0*(\d+)/i);if(!m)return;const t=$('task');if(!t.value||t.value===lastAuto){t.value=m[1];lastAuto=m[1]}});
+const nw=$('newWrap');
+function addCo(){const n=$('newCo').value.trim();if(!n)return;if(!S.companies.includes(n))S.companies.push(n);lastCo=n;save();$('newCo').value='';nw.hidden=true;render();$('company').value=n}
+$('company').onchange=e=>{if(e.target.value==='__new'){nw.hidden=false;$('newCo').focus()}else{nw.hidden=true;lastCo=e.target.value}};
+$('newOk').onclick=addCo;
+$('newCo').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();addCo()}});
+$('newCo').addEventListener('change',addCo);
+$('newCo').addEventListener('blur',()=>setTimeout(()=>{if(!$('newCo').value.trim()&&document.activeElement!==$('newOk')){nw.hidden=true;if($('company').value==='__new')$('company').value=lastCo||S.companies[0]}},200));
+$('rows').onclick=e=>{
+ const b=e.target.closest('button'),ed=b&&b.dataset.e,de=b&&b.dataset.d;
+ if(ed){const t=list().find(x=>x.id===ed);editId=ed;editSec=t.section||'Graphic Designer';$('task').value=t.task;if(!S.companies.includes(t.company))$('company').add(new Option(t.company));$('company').value=t.company;$('size').value=t.size;$('tdate').value=t.date||'';$('cat').value=t.cat;$('designs').value=t.designs;$('link').value=t.link||'';$('night').checked=t.night;$('finIn').value=r4(fin(t));manual=true;
+  $('fh').textContent='تعديل تاسك';$('save').textContent='حفظ التعديل';$('cancel').hidden=false;$('f').scrollIntoView({behavior:'smooth'})}
+ if(de){S.data[cur]=list().filter(x=>x.id!==de);save();render()}};
+['q','fc'].forEach(i=>$(i).addEventListener('input',render));
+$('fd').addEventListener('input',()=>{const v=$('fd').value;if(v&&+v.slice(0,4)===+S.profile.year)cur=+v.slice(5,7)-1;render()});
+$('fdToday').onclick=()=>{$('fd').value=today();$('fd').dispatchEvent(new Event('input'))};
+$('fdClr').onclick=()=>{$('fd').value='';render()};
+$('rates').onchange=e=>{const s=e.target.dataset.s;if(s){S.sizeRates[s]=+e.target.value;save();render();fillPf()}};
+const pfMap={pName:'name',pCode:'code',pLevel:'level',pYear:'year',pTgt:'target',pDaily:'daily'};
+let scope=S.scope||'year';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function scopeTasks(){const all=Object.values(S.data).flat();return scope==='month'?(S.data[cur]||[]):scope==='day'?all.filter(t=>t.date===today()):all}
+$('scope').onclick=e=>{const b=e.target.closest('button');if(!b)return;scope=b.dataset.s;S.scope=scope;save();fillPf()};
+const XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const BASE={light:{bg:'#eef1f6',card:'#ffffff',line:'#d9dfea'},dark:{bg:'#0f1524',card:'#18203a',line:'#2a3558'}};
+const isDark=()=>!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+const hexOK=s=>/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s.trim());
+const normHex=s=>{s=s.trim().replace('#','');if(s.length===3)s=s.split('').map(x=>x+x).join('');return '#'+s.toLowerCase()};
+const rgb2hex=(r,g,b)=>'#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+function hsv2rgb(h,s,v){const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(Math.min(k,4-k,1),0)};return [f(5),f(3),f(1)].map(x=>Math.round(x*255))}
+function hex2hsv(hex){const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let hh=0;if(d){hh=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60;if(hh<0)hh+=360}return{h:hh,s:mx?d/mx:0,v:mx}}
+let hsv={h:225,s:.8,v:.8};
+function drawWheel(){const cv=$('wheel');if(!cv||$('wheelWrap').hidden)return;const ctx=cv.getContext('2d'),W=cv.width,R=W/2,img=ctx.createImageData(W,W);
+ for(let y=0;y<W;y++)for(let x=0;x<W;x++){const dx=x+.5-R,dy=y+.5-R,d=Math.hypot(dx,dy);if(d>R)continue;const hh=(Math.atan2(dy,dx)*180/Math.PI+360)%360,c=hsv2rgb(hh,Math.min(1,d/R),hsv.v),i=(y*W+x)*4;img.data[i]=c[0];img.data[i+1]=c[1];img.data[i+2]=c[2];img.data[i+3]=255}
+ ctx.putImageData(img,0,0);const a=hsv.h*Math.PI/180,px=R+Math.cos(a)*hsv.s*R,py=R+Math.sin(a)*hsv.s*R;
+ ctx.beginPath();ctx.arc(px,py,9,0,7);ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();ctx.beginPath();ctx.arc(px,py,11,0,7);ctx.lineWidth=1;ctx.strokeStyle='#000';ctx.stroke()}
+function applyAccent(skipHsv){const r=document.documentElement,c=S.accent;
+ ['--acc','--bg','--card','--line'].forEach(k=>r.style.removeProperty(k));
+ if(c){const d=isDark(),B=BASE[d?'dark':'light'];
+  r.style.setProperty('--acc',d?`color-mix(in srgb, ${c} 72%, #ffffff)`:c);
+  r.style.setProperty('--bg',`color-mix(in srgb, ${c} ${d?14:9}%, ${B.bg})`);
+  r.style.setProperty('--card',`color-mix(in srgb, ${c} ${d?9:3}%, ${B.card})`);
+  r.style.setProperty('--line',`color-mix(in srgb, ${c} ${d?28:20}%, ${B.line})`)}
+ document.querySelectorAll('#swatches .sw[data-c]').forEach(b=>b.classList.toggle('on',!!c&&b.dataset.c.toLowerCase()===c.toLowerCase()));
+ if($('clrHex')!==document.activeElement)$('clrHex').value=c||'';
+ if(c&&skipHsv!==true){hsv=hex2hsv(c);$('clrV').value=Math.max(25,Math.round(hsv.v*100))}
+ drawWheel()}
+function setAccent(c){S.accent=c||null;save();applyAccent();render();fillPf()}
+function liveColor(){const c=hsv2rgb(hsv.h,hsv.s,hsv.v);S.accent=rgb2hex(c[0],c[1],c[2]);applyAccent(true)}
+function endPick(){save();render();fillPf()}
+$('clrBtn').onclick=()=>{$('clrPanel').hidden=!$('clrPanel').hidden};
+$('swatches').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='wheelBtn'){$('wheelWrap').hidden=!$('wheelWrap').hidden;drawWheel();return}setAccent(b.dataset.c)};
+let drag=false;
+function pick(e){if(S.lock.color){drag=false;return}const cv=$('wheel'),rc=cv.getBoundingClientRect(),W=cv.width,x=(e.clientX-rc.left)/rc.width*W-W/2,y=(e.clientY-rc.top)/rc.height*W-W/2;hsv.h=(Math.atan2(y,x)*180/Math.PI+360)%360;hsv.s=Math.min(1,Math.hypot(x,y)/(W/2));liveColor()}
+$('wheel').addEventListener('pointerdown',e=>{drag=true;try{e.target.setPointerCapture(e.pointerId)}catch(_){}pick(e)});
+$('wheel').addEventListener('pointermove',e=>{if(drag)pick(e)});
+['pointerup','pointercancel'].forEach(t=>$('wheel').addEventListener(t,()=>{if(drag){drag=false;endPick()}}));
+$('clrV').addEventListener('input',()=>{hsv.v=$('clrV').value/100;liveColor()});
+$('clrV').addEventListener('change',endPick);
+$('clrHex').addEventListener('input',()=>{const v=$('clrHex').value;if(hexOK(v)){S.accent=normHex(v);applyAccent();endPick()}});
+$('clrReset').onclick=()=>setAccent(null);
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyAccent())}catch(_){}
+const DEF_RATES={'Snap & Insta':1.25,'Snap':1,'Insta':1,'Snap & Insta & X':2.25,'Snap & Insta & Google':3.25};
+const zeroRates=()=>Object.fromEntries(Object.keys(DEF_RATES).map(k=>[k,0]));
+const defFor=s=>s==='Graphic Designer'?{...DEF_RATES}:zeroRates();
+const ratesDef=()=>{const D=defFor(S.profile.section),R=S.sizeRates,k=Object.keys(R);return k.length===Object.keys(D).length&&k.every(s=>R[s]===D[s])};
+$('resetRates').onclick=e=>{e.preventDefault();e.stopPropagation();if(ratesDef())return;S.sizeRates=defFor(S.profile.section);save();render();fillPf()};
+function fillSec(){$('pSection').innerHTML=S.sectionList.map(s=>`<option>${esc(s)}</option>`).join('')+'<option value="__new">+ إضافة قسم</option>';$('pSection').value=S.profile.section;$('rSec').textContent='· '+S.profile.section}
+$('pSection').onchange=()=>{const v=$('pSection').value;if(v==='__new'){$('newSecWrap').hidden=false;$('newSec').focus();return}$('newSecWrap').hidden=true;setSection(v);save();render();fillPf()};
+function addSec(){const n=$('newSec').value.trim();if(!n)return;if(!S.sectionList.includes(n)){S.sectionList.push(n);S.rates[n]=zeroRates();S.coBy[n]=[]}setSection(n);$('newSec').value='';$('newSecWrap').hidden=true;save();render();fillPf()}
+$('newSecOk').onclick=addSec;
+$('newSec').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();addSec()}});
+$('newSec').addEventListener('blur',()=>setTimeout(()=>{if(!$('newSec').value.trim()&&document.activeElement!==$('newSecOk')){$('newSecWrap').hidden=true;fillSec()}},200));
+const USERSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+function fillPhoto(){$('phBtn').innerHTML=S.profile.photo?`<img src="${S.profile.photo}" alt="">`:USERSVG;$('phDel').hidden=!S.profile.photo}
+$('phBtn').onclick=()=>$('phFile').click();
+$('phFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const N=256,cv=document.createElement('canvas');cv.width=cv.height=N;const s=Math.min(im.width,im.height);cv.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);S.profile.photo=cv.toDataURL('image/jpeg',.85);save();fillPhoto()};im.src=rd.result};rd.readAsDataURL(f);e.target.value=''};
+$('phDel').onclick=e=>{e.stopPropagation();delete S.profile.photo;save();fillPhoto()};
+function compBtns(){const L=S.lock.companies;$('coFields').disabled=L;$('coEdit').disabled=!L;$('saveCo').disabled=L;$('undoCo').disabled=L||!(S.delCo&&S.delCo.length)}
+function setSection(n){S.byYear[S.profile.year]=S.data;S.profile.section=n;S.data=S.byYear[S.profile.year]||(S.byYear[S.profile.year]={});S.delCo=[];lastCo='';openCo=null;$('company').innerHTML='';resetForm()}
+function ratesBtns(){const L=S.lock.rates;$('ratesFields').disabled=L;$('rEdit').disabled=!L;$('rSave').disabled=L;$('resetRates').disabled=L}
+$('rEdit').onclick=e=>{e.preventDefault();e.stopPropagation();S.lock.rates=false;save();ratesBtns()};
+$('rSave').onclick=e=>{e.preventDefault();e.stopPropagation();S.lock.rates=true;save();ratesBtns()};
+function applyLocks(){const L=S.lock;compBtns();ratesBtns();
+ $('pFields').disabled=L.profile;$('pEdit').disabled=!L.profile;$('pSave').disabled=L.profile;
+ $('clrFields').disabled=L.color;$('cEdit').disabled=!L.color;$('cSave').disabled=L.color}
+$('pEdit').onclick=e=>{e.preventDefault();e.stopPropagation();S.lock.profile=false;save();applyLocks()};
+$('pSave').onclick=e=>{e.preventDefault();e.stopPropagation();S.lock.profile=true;$('newSecWrap').hidden=true;save();applyLocks();fillSec()};
+$('cEdit').onclick=()=>{S.lock.color=false;save();applyLocks()};
+$('cSave').onclick=()=>{S.lock.color=true;$('wheelWrap').hidden=true;save();applyLocks()};
+let openCo=null;
+const CV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function fillCo(){const cnt={};Object.values(S.data).flat().forEach(t=>cnt[t.company]=(cnt[t.company]||0)+1);
+ compBtns();
+ $('coList').innerHTML=S.companies.map(c=>{const o=openCo===c;return `<span class="chip row">${esc(c)}<b>${cnt[c]||0}</b><button class="x arr${o?' on':''}" data-a="${esc(c)}" title="خيارات" aria-label="خيارات ${esc(c)}">${CV}</button></span>`+(o?`<div class="copanel"><input value="${esc(c)}" aria-label="اسم الشركة"><button class="btn" data-save="${esc(c)}">حفظ الاسم</button><button class="btn alt dng" data-del="${esc(c)}">حذف</button></div>`:'')}).join('')}
+function addCoP(){const n=$('pNewCo').value.trim();if(!n)return;if(!S.companies.includes(n))S.companies.push(n);$('pNewCo').value='';save();render();fillPf()}
+$('pAddCo').onclick=addCoP;
+$('saveCo').onclick=e=>{e.preventDefault();e.stopPropagation();S.delCo=[];S.lock.companies=true;openCo=null;save();fillCo()};
+$('coEdit').onclick=e=>{e.preventDefault();e.stopPropagation();S.lock.companies=false;save();fillCo()};
+$('undoCo').onclick=e=>{e.preventDefault();e.stopPropagation();const d=(S.delCo||[]).pop();if(!d)return;if(!S.companies.includes(d.c))S.companies.splice(Math.min(d.ix,S.companies.length),0,d.c);save();render();fillPf()};
+$('pNewCo').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();addCoP()}});
+$('coList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.a!==undefined){openCo=openCo===D.a?null:D.a;fillCo();return}
+ if(D.save!==undefined){const o=D.save,n=b.parentElement.querySelector('input').value.trim();if(!n||n===o){openCo=null;fillCo();return}
+  const ix=S.companies.indexOf(o);if(S.companies.includes(n))S.companies.splice(ix,1);else S.companies[ix]=n;
+  Object.values(S.byYear).forEach(d=>Object.values(d).flat().forEach(t=>{if(t.company===o)t.company=n}));
+  if(lastCo===o)lastCo=n;openCo=null;save();render();fillPf();return}
+ if(D.del!==undefined){const c=D.del,ix=S.companies.indexOf(c);if(ix>=0)(S.delCo=S.delCo||[]).push({c,ix});S.companies=S.companies.filter(x=>x!==c);if(lastCo===c)lastCo='';openCo=null;save();render();fillPf()}};
+function dailyPh(v){$('pDaily').placeholder=v?`تلقائي = ${fmt(v)} ÷ 26 = ${fmt(v/26)}`:'تلقائي = التارجت ÷ 26'}
+$('pTgt').addEventListener('input',()=>dailyPh(+$('pTgt').value||0));
+function fillPf(){applyLocks();fillCo();fillSec();fillPhoto();ratesBtns();dailyPh(+S.profile.target||0);Object.entries(pfMap).forEach(([i,k])=>{if(document.activeElement!==$(i))$(i).value=S.profile[k]??''});
+ const P=S.profile;$('pfNm').textContent=P.name||'—';$('pfSub').textContent='كود '+(P.code||'—');
+ const A=scopeTasks(),C=2*Math.PI*48;
+ $('yTitle').textContent=scope==='year'?'ملخص السنة':scope==='month'?'ملخص شهر '+AR[cur]:'ملخص اليوم';
+ document.querySelectorAll('#scope button').forEach(b=>b.classList.toggle('on',b.dataset.s===scope));
+ const by={};A.forEach(t=>by[t.company]=(by[t.company]||0)+1);
+ const PAL=[S.accent||'#2b4acb','#e8a317','#1f8a5b','#c0392b','#7b4fd1','#2a9db8'],ent=Object.entries(by).sort((a,b)=>b[1]-a[1]),sum=ent.reduce((s,x)=>s+x[1],0)||1;let off=0;
+ $('yRingC').innerHTML=`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="12"/>`+ent.map(([c,v],k)=>{const len=v/sum*C,s=`<circle cx="60" cy="60" r="48" fill="none" stroke="${PAL[k%6]}" stroke-width="12" stroke-dasharray="${Math.max(0,len-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${esc(c)}: ${v} تاسك</title></circle>`;off+=len;return s}).join('');
+ $('yCoN').textContent=A.length;
+ $('yCo').innerHTML=ent.map(([c,v],k)=>`<span class="chip row"><i style="background:${PAL[k%6]}"></i>${esc(c)}<b>${v}</b></span>`).join('')||'<span class="sub">لا يوجد داتا</span>';
+ const chip=(n,l)=>`<span class="chip"><b>${n}</b>${l}</span>`;
+ $('yStats').innerHTML=chip(A.length,'تاسكات')+chip(A.filter(t=>t.cat==='Edit').length,'Edit')+chip(fmt(A.filter(t=>t.cat!=='Edit').reduce((s,t)=>s+(+t.designs||0),0)),'تصاميم')+chip(A.filter(t=>t.night).length,'تاسكات Night');
+}
+const PG={profile:'pgProfile',dashboard:'pgDash',tasks:'pgTasks'};
+function route(){let k=location.hash.slice(1);if(!PG[k])k='profile';Object.entries(PG).forEach(([n,id])=>{$(id).hidden=n!==k});document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));render();fillPf();window.scrollTo(0,0)}
+function go(k){try{location.hash=k}catch(e){}route()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+$('nextPg').onclick=()=>go('dashboard');
+window.addEventListener('hashchange',route);
+Object.entries(pfMap).forEach(([i,k])=>$(i).addEventListener('change',()=>{if(k==='year'){const y=+$(i).value;S.byYear[S.profile.year]=S.data;S.profile.year=y;S.data=S.byYear[y]||(S.byYear[y]={});resetForm()}else S.profile[k]=(k==='target'||k==='daily')?($(i).value===''?'':+$(i).value):$(i).value.trim();save();render();fillPf()}));
+function drawMonth(){
+ const y=+S.profile.year||new Date().getFullYear(),n=new Date(y,cur+1,0).getDate(),vals=Array(n).fill(0),has=Array(n).fill(false);
+ (S.data[cur]||[]).forEach(t=>{if(!t.date)return;const d=+t.date.slice(8,10);if(d>=1&&d<=n){vals[d-1]+=fin(t);has[d-1]=true}});
+ const tg=+S.profile.target||0,goal=+S.profile.daily||(tg?Math.round(tg/26*100)/100:0),mx=Math.max(goal,...vals,1),H=140;
+ const rec=vals.filter((v,i)=>has[i]),avg=rec.length?rec.reduce((a,b)=>a+b,0)/rec.length:0;
+ const td=today(),now=td.slice(0,7)===y+'-'+String(cur+1).padStart(2,'0'),dn=+td.slice(8,10);
+ $('mAvg').textContent='المتوسط '+fmt(avg)+' / يوم مسجل';
+ $('tdKpi').textContent=fmt(Object.values(S.data).flat().filter(t=>t.date===td).reduce((s,t)=>s+fin(t),0));
+ const bars=vals.map((v,i)=>{const cls=has[i]?(goal&&v>=goal?'b hit':'b'):'b e'+(now&&i+1===dn?' now':'');const hh=has[i]?Math.max(6,v/mx*100):0;return `<div class="${cls}" title="${i+1}: ${fmt(v)}"><i style="height:${hh}%"></i></div>`}).join('');
+ const lbl=vals.map((v,i)=>`<span>${i+1}</span>`).join('');
+ $('mChart').innerHTML=`<div class="mbars" style="grid-template-columns:repeat(${n},1fr)">${bars}</div><div class="mlbl" style="grid-template-columns:repeat(${n},1fr)">${lbl}</div>`+(goal?`<div class="goal" style="bottom:${22+goal/mx*H}px"><span>الهدف ${fmt(goal)}</span></div>`:'');
+}
+const _render=render;render=function(){_render();drawMonth()};
+
+const MON={'يناير':'January','فبراير':'February','مارس':'March','أبريل':'April','مايو':'May','يونيو':'June','يوليو':'July','أغسطس':'August','سبتمبر':'September','أكتوبر':'October','نوفمبر':'November','ديسمبر':'December'};
+const DICT=Object.assign({},MON,{
+'تسجيل الدخول':'Sign in','إعداد الحساب':'Account setup','كمّل بياناتك عشان نبدأ.':'Complete your details to get started.','اختار الليفل':'Choose level','اختار القسم':'Choose department','ابدأ':'Start','كمّل كل البيانات':'Fill in all fields','اكتب إيميلك للدخول. أول مرة بتدخل بالإيميل ده بيتعمل حساب جديد فاضي.':'Enter your email to sign in. The first time you use an email, a new empty account is created.','الإيميل':'Email','دخول':'Continue','اكتب إيميل صحيح':'Enter a valid email','الحساب':'Account','تسجيل الخروج':'Sign out',
+'اختار لون التطبيق':'Choose app color','السطوع':'Brightness','بيانات الموظف':'Employee details','اسم الموظف':'Employee name','الكود':'Code','الليفل':'Level','السنة':'Year','القسم':'Department','إضافة':'Add',
+'KPI المطلوب (التارجت الشهري)':'Required KPI (monthly target)','الهدف اليومي (اختياري)':'Daily goal (optional)','الشركات':'Companies','ملخص السنة':'Year summary','الشهر':'Month','اليوم':'Today','تاسك':'tasks',
+'معدل التصميم لكل مقاس':'Design rate per Size Type',
+'KPI على مدار الشهر':'KPI over the month','إضافة تاسك':'Add task','التاريخ':'Date','لينك التاسك':'Task link','إلغاء':'Cancel','التاسكات':'Tasks','كل الشركات':'All companies',
+'لا يوجد تاسكات':'No tasks','البروفايل':'Profile','الملخص':'Summary',
+'غيّر الصورة':'Change photo','صورة البروفايل':'Profile photo','إزالة الصورة':'Remove photo','لون التطبيق':'App color','التالي':'Next','الصفحة التالية':'Next page','تعديل اللون':'Edit color','حفظ اللون':'Save color','عجلة الألوان':'Color wheel','استرجاع اللون الأساسي':'Restore default color','كود اللون':'Color code',
+'تعديل بيانات الموظف':'Edit employee details','حفظ بيانات الموظف':'Save employee details','اسم القسم الجديد':'New department name','تلقائي = التارجت ÷ 26':'Auto = target ÷ 26',
+'استرجاع آخر شركة اتحذفت':'Restore last deleted company','تعديل الشركات':'Edit companies','حفظ (بعد الحفظ مينفعش تسترجع)':'Save (cannot restore after saving)','حفظ':'Save','اسم شركة جديدة':'New company name',
+'توزيع تاسكات السنة على الشركات':'Year tasks by company','استرجاع المعدلات الأصلية':'Restore original rates','تعديل المعدلات':'Edit rates','حفظ المعدلات':'Save rates',
+'نسبة الإنجاز من التارجت':'Progress toward target','توزيع التاسكات على الشركات':'Tasks by company','اسم الشركة الجديدة':'New company name','بيتحسب تلقائي':'Calculated automatically',
+'بحث برقم التاسك أو الشركة':'Search by task number or company','فلتر بالتاريخ':'Filter by date','التنقل':'Navigation',
+'حفظ التعديل':'Save changes','تعديل تاسك':'Edit task','تعديل':'Edit','حذف':'Delete','فتح لينك التاسك':'Open task link','خيارات':'Options','حفظ الاسم':'Save name','اسم الشركة':'Company name',
+'+ إضافة شركة':'+ Add company','+ إضافة قسم':'+ Add department','لا يوجد داتا':'No data','مفيش تاسكات متسجلة في اليوم ده.':'No tasks logged for this day.',
+'حدد التارجت من الإعدادات عشان تشوف نسبة الإنجاز.':'Set the target in your profile to see progress.','ملخص اليوم':"Today's summary",'تاسكات':'Tasks','تصاميم':'Designs','تاسكات Night':'Night tasks'});
+const RX=[
+[/^KPI (.+) من (.+)$/,'KPI $1 of $2'],
+[/^حققت التارجت \((.+)\) وزيادة (.+)$/,'Target ($1) reached, +$2 over'],
+[/^باقي (.+) على التارجت \((.+)\) — (.+)$/,'$1 left to reach target ($2) — $3'],
+[/^ملخص شهر (.+)$/,(_,m)=>(MON[m]||m)+' summary'],
+[/^المتوسط (.+) \/ يوم مسجل$/,'Average $1 / logged day'],
+[/^الهدف (.+)$/,'Goal $1'],
+[/^تلقائي = (.+) ÷ 26 = (.+)$/,'Auto = $1 ÷ 26 = $2'],
+[/^كود (.+)$/,'Code $1'],
+[/^خيارات (.+)$/,'Options for $1'],
+[/^حذف (.+)$/,'Delete $1'],
+[/^(.+): (\d+) تاسك$/,'$1: $2 tasks']];
+function trText(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),c=m[2];if(!c)return s;let o=DICT[c];if(o===undefined){for(const [r,f] of RX){if(r.test(c)){o=c.replace(r,f);break}}}return o===undefined?s:m[1]+o+m[3]}
+const TN=new Map(),AN=new Map(),TA=['title','aria-label','placeholder'];
+function trAttrs(el){if(el.closest&&el.closest('[data-notr]'))return;TA.forEach(a=>{if(el.hasAttribute(a)){const v=el.getAttribute(a),t=trText(v);if(t!==v){let o=AN.get(el);if(!o){o={};AN.set(el,o)}if(!(a in o))o[a]=v;el.setAttribute(a,t)}}})}
+function trNode(n){if(n.nodeType===3){const pe=n.parentElement;if(pe&&pe.closest('[data-notr]'))return;const v=n.nodeValue,t=trText(v);if(t!==v){if(!TN.has(n))TN.set(n,v);n.nodeValue=t}}else if(n.nodeType===1){if(n.closest('[data-notr]'))return;trAttrs(n);n.childNodes.forEach(trNode)}}
+const mo=new MutationObserver(ms=>{if(S.lang!=='en')return;mo.disconnect();ms.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(trNode);else if(m.type==='characterData')trNode(m.target);else trAttrs(m.target)});startMo()});
+function startMo(){mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TA})}
+function applyLang(){const en=S.lang==='en',r=document.documentElement;r.lang=en?'en':'ar';r.dir=en?'ltr':'rtl';mo.disconnect();
+ if(en)trNode(document.body);else{TN.forEach((v,n)=>{if(n.isConnected)n.nodeValue=v});TN.clear();AN.forEach((o,el)=>{if(el.isConnected)for(const a in o)el.setAttribute(a,o[a])});AN.clear()}
+ startMo();document.querySelectorAll('#langPanel [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===(S.lang||'ar')))}
+$('langBtn').onclick=()=>{$('langPanel').hidden=!$('langPanel').hidden};
+$('langPanel').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;IDX.lang=S.lang;saveIdx();save();applyLang();if(S.lang!=='en'){render();fillPf()}$('langPanel').hidden=true};
+
+function freshState(email){const secs=['Graphic Designer','Motion Graphic','Video Editor','Reel Maker'],rates={},co={},by={};
+ secs.forEach(s=>{rates[s]=s==='Graphic Designer'?{...DEF_RATES}:zeroRates();co[s]=[];by[s]={}});
+ const nm=email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+ return {profile:{name:nm,code:'',level:'Intern',year:new Date().getFullYear(),target:0,section:'Graphic Designer'},sectionList:secs,rates,coBy:co,bySec:by,lock:{profile:false,color:true,companies:false,rates:true},fix2026:true,coRestoreV1:true,needsSetup:true,lang:IDX.lang||'ar',email}}
+function login(raw){const email=(raw||'').trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('lgErr').hidden=false;return}
+ const k='kpi-acc:'+email;
+ try{if(!localStorage.getItem(k)){const legacy=localStorage.getItem('kpi-hesham-v2');
+  if(legacy&&!IDX.legacyClaimed){const o=JSON.parse(legacy);o.email=email;localStorage.setItem(k,JSON.stringify(o));IDX.legacyClaimed=true}
+  else localStorage.setItem(k,JSON.stringify(freshState(email)))}}catch(e){return}
+ IDX.list=[...new Set([...(IDX.list||[]),email])];IDX.current=email;saveIdx();location.reload()}
+$('lgGo').onclick=()=>login($('lgEmail').value);
+$('lgEmail').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();login($('lgEmail').value)}});
+$('lgEmail').addEventListener('input',()=>{$('lgErr').hidden=true});
+$('lgKnown').innerHTML=(IDX.list||[]).map(m=>`<button type="button" class="chip row" data-m="${esc(m)}" dir="ltr">${esc(m)}</button>`).join('');
+$('lgKnown').onclick=e=>{const b=e.target.closest('button');if(b)login(b.dataset.m)};
+$('lgLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;IDX.lang=S.lang;saveIdx();applyLang()};
+$('logout').onclick=()=>{IDX.current=null;saveIdx();location.reload()};
+$('acEmail').textContent=IDX.current||'';
+
+function showSetup(){const y=new Date().getFullYear();$('suName').value=S.profile.name||'';$('suCode').value='';$('suYear').value=(y>=2020&&y<=2040)?y:2026;
+ $('suSec').innerHTML='<option value="" disabled selected>اختار القسم</option>'+S.sectionList.map(s=>`<option>${esc(s)}</option>`).join('')+'<option value="__new">+ إضافة قسم</option>';
+ $('setup').hidden=false;document.querySelector('.wrap').inert=true;document.querySelector('.tabs').inert=true}
+$('suSec').onchange=()=>{const n=$('suSec').value==='__new';$('suNewSec').hidden=!n;if(n)$('suNewSec').focus()};
+function finishSetup(){const v=id=>$(id).value.trim();let sec=$('suSec').value;if(sec==='__new')sec=v('suNewSec');
+ const name=v('suName'),code=v('suCode'),level=$('suLevel').value,year=+$('suYear').value,tg=+$('suTgt').value;
+ if(!name||!code||!level||!year||!sec||!(tg>0)){$('suErr').hidden=false;return}
+ S.byYear[S.profile.year]=S.data;S.profile.year=year;S.data=S.byYear[year]||(S.byYear[year]={});
+ if(!S.sectionList.includes(sec)){S.sectionList.push(sec);S.rates[sec]=zeroRates();S.coBy[sec]=[]}
+ setSection(sec);
+ Object.assign(S.profile,{name,code,level,target:tg});S.needsSetup=false;S.lock.profile=true;S.lock.rates=(sec==='Graphic Designer');save();
+ $('setup').hidden=true;document.querySelector('.wrap').inert=false;document.querySelector('.tabs').inert=false;render();fillPf();route()}
+$('suGo').onclick=finishSetup;
+['suName','suCode','suTgt','suNewSec'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();finishSetup()}}));
+$('setup').addEventListener('input',()=>{$('suErr').hidden=true});
+if(KEY&&S.needsSetup)showSetup();
+if(!KEY){$('login').hidden=false;document.querySelector('.wrap').inert=true;document.querySelector('.tabs').inert=true;if(IDX.lang)S.lang=IDX.lang}
+applyAccent();resetForm();
+render();route();applyLang();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
